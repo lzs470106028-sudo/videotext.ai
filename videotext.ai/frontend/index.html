@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VideoText.ai - 视频文案提取工具</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>支持 Twitter • 抖音 • YouTube</h1>
+            <h2 class="main-title">视频文案提取工具</h2>
+            <p class="subtitle">高准确率 AI 识别 • 一键提取视频文案 • 支持 50+ 平台</p>
+        </header>
+
+        <div class="input-area">
+            <input type="text" id="urlInput" 
+                   placeholder="在此粘贴视频链接 (Twitter / 抖音 / YouTube)">
+            <div class="button-group">
+                <button id="extractBtn" class="btn primary">
+                    <i class="fas fa-magic"></i> 提取文案
+                </button>
+                <button id="pasteBtn" class="btn secondary">
+                    <i class="fas fa-paste"></i> 粘贴
+                </button>
+                <button id="clearBtn" class="btn danger">
+                    <i class="fas fa-trash"></i> 清空
+                </button>
+            </div>
+        </div>
+
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>正在处理视频... 这可能需要 30-90 秒（首次使用会较慢）</p>
+            <small>AI 正在进行高精度识别，请耐心等待</small>
+        </div>
+
+        <div id="result" class="result hidden">
+            <h3>提取结果</h3>
+            <div class="language">语言：<span id="lang"></span></div>
+            <pre id="textOutput"></pre>
+            
+            <div class="actions">
+                <button id="copyBtn" class="btn success">
+                    <i class="fas fa-copy"></i> 复制文案
+                </button>
+                <button id="downloadBtn" class="btn primary">
+                    <i class="fas fa-download"></i> 下载 TXT
+                </button>
+            </div>
+        </div>
+
+        <footer>
+            <p>基于 Whisper Large-v3 • 高准确率模式 • 免费使用</p>
+            <p class="small">首次加载模型可能较慢，之后会显著加快</p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
